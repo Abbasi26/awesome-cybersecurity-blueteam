@@ -44,3 +44,17 @@ You'll need a [GitHub account](https://github.com/join)!
 
 Sometimes, a maintainer of this list will ask you to edit your Pull Request before it is included. This is normally due to spelling errors or because your PR didn't match the awesome-\* list guidelines.
 
+## Offline duplicate check
+
+The pull-request check compares the README against the contribution's base. It
+flags increases in repeated primary HTTP(S) links in list bullets and accepts
+unchanged legacy duplicates. It does not fetch URLs or guarantee reachability,
+and ignores secondary links, reference links and fenced examples. To run it
+locally after fetching your base branch:
+
+```sh
+baseline="$(mktemp)"
+trap 'rm -f "$baseline"' EXIT
+git show origin/main:README.md > "$baseline"
+python3 scripts/list_lint.py "$baseline" README.md
+```
